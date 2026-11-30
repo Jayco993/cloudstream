@@ -31,7 +31,7 @@ jobs:
     - name: Detect library changes
       id: changes
       run: |
-        if git diff --quiet "origin/${{ github.base_ref }}...HEAD" -- library/; then
+        if git diff --quiet "${{ github.event.pull_request.base.sha }}...HEAD" -- library/; then
           echo "library=false" >> "$GITHUB_OUTPUT"
         else
           echo "library=true" >> "$GITHUB_OUTPUT"
@@ -43,7 +43,7 @@ jobs:
       run: ./gradlew library:checkKotlinAbi
 
     - name: Run Gradle
-      run: ./gradlew assemblePrereleaseDebug lint check
+      run: ./gradlew assemblePrereleaseDebug lint check -x :library:checkKotlinAbi
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
