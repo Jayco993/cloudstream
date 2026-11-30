@@ -573,9 +573,18 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
             val initialSubtitlePosition = (player.getPosition() ?: 0) + currentOffset
             subtitleAdapter =
                 SubtitleOffsetItemAdapter(initialSubtitlePosition) { subtitleCue ->
-                    val playerPosition = player.getPosition() ?: 0
-                    subtitleOffsetInput.text = Editable.Factory.getInstance()
-                        ?.newEditable((subtitleCue.startTimeMs - playerPosition).toString())
+                    // Cue timestamps are unshifted. Positive offsets advance subtitles.
+                    val playerPosition = player.getPosition() ?: 0L
+                    val selectedOffset = subtitleCue.startTimeMs - playerPosition
+                    subtitleOffsetInput.setText(selectedOffset.toString())
+                    subtitleOffsetInput.setSelection(subtitleOffsetInput.text?.length ?: 0)
+
+                    // Confirm the selected line even when it is already aligned (0 ms).
+                    android.widget.Toast.makeText(
+                        ctx,
+                        "Line selected · ${selectedOffset} ms. Tap Apply to save.",
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
                 }.apply {
                     submitList(subtitles)
                 }
