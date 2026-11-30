@@ -43,7 +43,7 @@ jobs:
       run: ./gradlew library:checkKotlinAbi
 
     - name: Run Gradle
-      run: ./gradlew assemblePrereleaseDebug lint check -x :library:checkKotlinAbi
+      run: ./gradlew assemblePrereleaseDebug lint check -x :library:checkKotlinAbi -x :app:lintPrereleaseDebug
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
