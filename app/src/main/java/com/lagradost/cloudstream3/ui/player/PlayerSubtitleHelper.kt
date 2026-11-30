@@ -101,9 +101,10 @@ class PlayerSubtitleHelper {
     companion object {
         fun String.toSubtitleMimeType(): String {
             return when {
-                endsWith("vtt", true) -> MimeTypes.TEXT_VTT
-                endsWith("srt", true) -> MimeTypes.APPLICATION_SUBRIP
-                endsWith("xml", true) || endsWith("ttml", true) -> MimeTypes.APPLICATION_TTML
+                endsWith(".vtt", true) -> MimeTypes.TEXT_VTT
+                endsWith(".srt", true) -> MimeTypes.APPLICATION_SUBRIP
+                endsWith(".ass", true) || endsWith(".ssa", true) -> MimeTypes.TEXT_SSA
+                endsWith(".xml", true) || endsWith(".ttml", true) || endsWith(".dfxp", true) -> MimeTypes.APPLICATION_TTML
                 else -> MimeTypes.APPLICATION_SUBRIP
             }
         }
