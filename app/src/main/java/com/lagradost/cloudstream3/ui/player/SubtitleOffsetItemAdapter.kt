@@ -32,10 +32,16 @@ class SubtitleOffsetItemAdapter(
     override fun onBindContent(holder: ViewHolderState<Any>, item: SubtitleCue, position: Int) {
         val binding = holder.view as? SubtitleOffsetItemBinding ?: return
 
-        binding.root.setOnClickListener {
+        // Make the subtitle text itself an explicit click target as well as the row.
+        // This keeps line-based synchronization reachable on touch screens.
+        val selectCue = View.OnClickListener {
             clickCallback.invoke(item)
         }
+        binding.root.isClickable = true
+        binding.root.setOnClickListener(selectCue)
 
+        binding.subtitleText.isClickable = true
+        binding.subtitleText.setOnClickListener(selectCue)
         binding.subtitleText.text = item.text.joinToString("\n")
 
         val timeMs = currentTimeMs
